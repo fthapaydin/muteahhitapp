@@ -50,7 +50,7 @@ function Giris({ oldu }: { oldu: (k: Kullanici) => void }) {
     {hata && <p className="uyari kotu" role="alert">{hata}</p>}<button className="ana" disabled={bekle}>Giriş yap</button></form></div></div>
 }
 
-interface OzetV { kullanici: number; yeni_7: number; aktif_7: number; deneme: number; odeyen: number; aylik_gelir_kurus: number; askida: number; bekleyen_talep: number; insaat: number; harcama: number; hatali_giris_24: number; supheli_24: number; kayit_gunluk: { gun: string; adet: number }[] }
+interface OzetV { kullanici: number; yeni_7: number; aktif_7: number; deneme: number; odeyen: number; aylik_gelir_kurus: number; askida: number; bekleyen_talep: number; insaat: number; harcama: number; hatali_giris_24: number; supheli_24: number; fis: { adet: number; dolar: number; durum: string }; kayit_gunluk: { gun: string; adet: number }[] }
 function Ozet() {
   const { veri: o, hata, yenile } = useVeri<OzetV>('/yonetim/ozet')
   if (!o) return <Durum hata={hata} yenile={yenile} />
@@ -63,7 +63,8 @@ function Ozet() {
       <section className="kart"><h2>Son 30 günde hesap açanlar</h2><div className="aylar" style={{ gridAutoColumns: 'minmax(12px, 1fr)', gap: 3, height: 150 }}>{o.kayit_gunluk.map((g, i) => <div key={g.gun} title={`${gun(g.gun)}: ${g.adet}`}><div className="cubuk"><i style={{ width: '100%', height: `${(g.adet / tepe) * 100}%`, background: 'var(--turuncu)' }} /></div><span style={{ whiteSpace: 'nowrap', overflow: 'visible', width: 0 }}>{i % 7 === 0 ? gun(g.gun) : '\u00a0'}</span></div>)}</div></section>
       <div className="izgara"><section className="kart"><h3>Kullanıcılar</h3><Sayilar l={[['Toplam', o.kullanici], ['Son 7 günde açılan', o.yeni_7], ['Son 7 günde kullanan', o.aktif_7], ['Askıda', o.askida]]} /></section>
         <section className="kart"><h3>Kayıtlar</h3><Sayilar l={[['İnşaat', o.insaat], ['Harcama', o.harcama]]} /></section>
-        <section className="kart"><h3>Son 24 saat güvenlik</h3><Sayilar l={[['Hatalı giriş', o.hatali_giris_24], ['Kapatılan şüpheli oturum', o.supheli_24]]} /></section></div></>
+        <section className="kart"><h3>Son 24 saat güvenlik</h3><Sayilar l={[['Hatalı giriş', o.hatali_giris_24], ['Kapatılan şüpheli oturum', o.supheli_24]]} /></section>
+        <section className="kart"><h3>Bu ay fiş okuma</h3><Sayilar l={[['Yüklenen fiş', o.fis.adet]]} /><p className="kucuk">Yapay zekâ gideri yaklaşık {o.fis.dolar.toLocaleString('tr-TR')} dolar.{o.fis.durum !== 'acik' && ' Fiş okuma şu an gerçek yapay zekâya bağlı değil.'}</p></section></div></>
   )
 }
 const Sayilar = ({ l }: { l: [string, number][] }) => <ul className="satirlar">{l.map(([a, n]) => <li key={a}><span className="orta-kisim">{a}</span><b>{n.toLocaleString('tr-TR')}</b></li>)}</ul>
