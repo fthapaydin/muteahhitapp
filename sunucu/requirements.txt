@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+pydantic[email]>=2
+argon2-cffi
+pyjwt
+python-multipart
+openpyxl
+defusedxml
+reportlab
+anthropic>=1
+pillow
+pypdf
